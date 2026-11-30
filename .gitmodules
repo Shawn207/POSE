@@ -1,3 +1,6 @@
 [submodule "autonomous_robot_pose"]
 	path = autonomous_robot_pose
 	url = https://github.com/Shawn207/autonomous_robot_pose.git
+[submodule "lkh_tsp_solver"]
+	path = lkh_tsp_solver
+	url = https://github.com/Shawn207/lkh_tsp_solver

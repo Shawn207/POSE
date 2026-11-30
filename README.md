@@ -10,7 +10,7 @@ Department of Mechanical Engineering, Carnegie Mellon University
 [![Project Page](https://img.shields.io/badge/Project-Page-green)](https://shawn207.github.io/projects/pose/)
 [![License](https://img.shields.io/badge/License-MIT-blue)](LICENSE)
 
-> **Code release status.** The POSE stack is being open-sourced package by package. Available now: the central exploration state machine [`autonomous_robot_pose`](https://github.com/Shawn207/autonomous_robot_pose), linked here as a git submodule. The mapping, viewpoint sampling, global planning and communication packages are not released yet, so the exploration stack cannot be built end to end at the moment. The sensor front end used on the robot is published separately as three standalone tools, listed under [Sensor toolboxes](#sensor-toolboxes). See [Code](#code) for the per-package status.
+> **Code release status.** The POSE stack is being open-sourced package by package. Available now, linked here as git submodules: the central exploration state machine [`autonomous_robot_pose`](https://github.com/Shawn207/autonomous_robot_pose) and the TSP solver wrapper [`lkh_tsp_solver`](https://github.com/Shawn207/lkh_tsp_solver). The mapping, viewpoint sampling, global planning and communication packages are not released yet, so the exploration stack cannot be built end to end at the moment. The sensor front end used on the robot is published separately as three standalone tools, listed under [Sensor toolboxes](#sensor-toolboxes). See [Code](#code) for the per-package status.
 >
 > **Code authors:** [Xiaoyang Zhan](https://github.com/Shawn207) and [Shiyu Chen](https://github.com/ChenCN22).
 
@@ -75,8 +75,9 @@ This repository is the entry point of the POSE release. The exploration packages
 | `frontiers_manager_pose` | `frontiers_manager` | Geometric frontiers, pose-aware object viewpoint sampling, VLM-assisted pruning | Coming soon |
 | `global_planner_pose` | `global_planner` | Global TSP tour planning over semantic and geometric viewpoints | Coming soon |
 | `communication_manager_pose` | `communication_manager` | Inter-module and multi-robot messaging | Coming soon |
+| [lkh_tsp_solver](https://github.com/Shawn207/lkh_tsp_solver) | `lkh_tsp_solver` | ROS wrapper around the [LKH-3](http://webhotel4.ruc.dk/~keld/research/LKH-3/) heuristic, used by `global_planner` to solve the viewpoint tour as a TSP | Released (submodule) |
 
-`autonomous_robot` depends on the four packages below it, so the exploration stack does not build until they are released.
+`autonomous_robot` depends on `map_manager`, `frontiers_manager`, `global_planner` and `communication_manager`, so the exploration stack does not build until they are released.
 
 ### Sensor toolboxes
 
@@ -99,6 +100,10 @@ Tested on Ubuntu 20.04 with ROS Noetic.
 ```bash
 # dependencies
 sudo apt install ros-noetic-tf2 ros-noetic-tf2-geometry-msgs libeigen3-dev
+
+# LKH-3 binary, called by lkh_tsp_solver
+wget http://akira.ruc.dk/~keld/research/LKH-3/LKH-3.0.6.tgz
+tar xvfz LKH-3.0.6.tgz && cd LKH-3.0.6 && make && sudo cp LKH /usr/local/bin && cd ..
 
 # workspace: a recursive clone pulls every released package as a submodule
 mkdir -p ~/catkin_ws/src && cd ~/catkin_ws/src
