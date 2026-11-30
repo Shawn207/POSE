@@ -1,12 +1,3 @@
 [submodule "autonomous_robot_pose"]
 	path = autonomous_robot_pose
 	url = https://github.com/Shawn207/autonomous_robot_pose.git
-[submodule "lidar_camera_fusion"]
-	path = lidar_camera_fusion
-	url = https://github.com/ChenCN22/lidar_camera_fusion
-[submodule "lidar_camera_calibration"]
-	path = lidar_camera_calibration
-	url = https://github.com/ChenCN22/lidar_camera_calibration
-[submodule "insta360_driver"]
-	path = insta360_driver
-	url = https://github.com/ChenCN22/insta360_driver
