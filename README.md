@@ -10,6 +10,8 @@ Department of Mechanical Engineering, Carnegie Mellon University
 [![Project Page](https://img.shields.io/badge/Project-Page-green)](https://shawn207.github.io/projects/pose/)
 [![License](https://img.shields.io/badge/License-MIT-blue)](LICENSE)
 
+> **Code release status.** The POSE stack is being open-sourced package by package. The central exploration state machine, [`autonomous_robot_pose`](https://github.com/Shawn207/autonomous_robot_pose), is available now; the mapping, viewpoint sampling, global planning and communication packages it depends on are not released yet, so the stack cannot be built end to end at the moment. This repository is the project landing page and will become the one-command workspace setup once all packages are out. See [Code](#code) for the per-package status.
+
 <p align="center">
   <img src="docs/frontpage.jpg" width="85%" />
 </p>
