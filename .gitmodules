@@ -1,0 +1,3 @@
+[submodule "autonomous_robot_pose"]
+	path = autonomous_robot_pose
+	url = https://github.com/Shawn207/autonomous_robot_pose.git
